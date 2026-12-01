@@ -120,6 +120,7 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
             // Reinitialize views just in case orientation changed
             initializeViews();
         }
+        View rentPcButton = findViewById(R.id.rentPcButton); if (rentPcButton != null) { rentPcButton.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { startActivity(new Intent(PcView.this, RentPcActivity.class)); } }); }
 
         refreshProfileButton();
     }
