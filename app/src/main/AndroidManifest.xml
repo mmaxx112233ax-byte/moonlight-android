@@ -263,7 +263,7 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_file_paths" />
         </provider>
-
+<activity android:name=".RentPcActivity" android:exported="false" android:label="CloudX" android:configChanges="orientation|screenSize|keyboardHidden" />
     </application>
 
 </manifest>
