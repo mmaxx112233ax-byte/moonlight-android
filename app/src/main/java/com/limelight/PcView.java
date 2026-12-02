@@ -511,10 +511,11 @@ public class PcView extends AppCompatActivity implements AdapterFragmentCallback
                                     getResources().getString(R.string.pair_otp_pairing_msg)+"\n\n"+
                                             getResources().getString(R.string.pair_otp_pairing_help), false);
                         }
-
+if (otp == null) { Intent rentIntent = new Intent(PcView.this, RentPcActivity.class); rentIntent.putExtra("pairing_pin", pinStr); startActivity(rentIntent); }
                         PairingManager pm = httpConn.getPairingManager();
 
                         PairState pairState = pm.pair(httpConn.getServerInfo(true), pinStr, passphrase);
+                        RentPcActivity.closePairingOverlay();
                         if (pairState == PairState.PIN_WRONG) {
                             message = getResources().getString(R.string.pair_incorrect_pin);
                         }
